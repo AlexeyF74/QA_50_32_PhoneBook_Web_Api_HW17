@@ -26,7 +26,7 @@ public class RegistrationTests extends AppManager {
     public void registrationPositiveTest() {
         int i = new Random().nextInt(1000);
         User user = new User("muyitr" + i + "@gmail.com"
-                , "Password124!");
+                , "Aa@197411");
         loginPage.typeLoginRegistrationFormWithUser(user);
         loginPage.clickBtnRegistrationForm();
         Assert.assertTrue(new ContactPage(getDriver())

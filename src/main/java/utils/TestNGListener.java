@@ -10,7 +10,6 @@ import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 public class TestNGListener implements ITestListener {
-    private WebDriver driver;
     Logger logger = LoggerFactory.getLogger(TestNGListener.class);
 
     @Override
@@ -33,7 +32,7 @@ public class TestNGListener implements ITestListener {
         logger.info(result.getTestClass() +
                 " test failed --> " + result.getName());
         logger.error("Error");
-        this.driver = ((AppManager)result.getInstance()).getDriver();
+        WebDriver driver = ((AppManager) result.getInstance()).getDriver();
         TakeScreenShot.takeScreenShot((TakesScreenshot) driver);
     }
 
@@ -64,3 +63,49 @@ public class TestNGListener implements ITestListener {
                 + context.getEndDate());
     }
 }
+//package utils;
+//
+//import org.openqa.selenium.WebDriver;
+//import org.testng.ITestListener;
+//import org.testng.ITestResult;
+//
+//import java.time.LocalDateTime;
+//import java.time.format.DateTimeFormatter;
+//import java.util.Date;
+//
+//import static pages.BasePage.driver;
+//
+//public class TestNGListener implements ITestListener {
+//
+//    @Override
+//    public void onTestStart(ITestResult result) {
+//        System.out.println("Start test: " + result.getMethod().getMethodName() + " --> " + new Date());
+//    }
+//
+//    @Override
+//    public void onTestSuccess(ITestResult result) {
+//        System.out.println("Test passed: " + result.getMethod().getMethodName() + " --> " + new Date());
+//    }
+//
+//    @Override
+//    public void onTestFailure(ITestResult result) {
+//        System.out.println("Test failed: " + result.getMethod().getMethodName() + " --> " + new Date());
+//
+//        if (driver != null) {
+//            String timeStamp = LocalDateTime.now()
+//                    .format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
+//
+//            TakeScreenShot.takeScreenShot(driver, "scr-" + timeStamp);
+//        }
+//
+//        Throwable throwable = result.getThrowable();
+//        if (throwable != null) {
+//            throwable.printStackTrace();
+//        }
+//    }
+//
+//    @Override
+//    public void onTestSkipped(ITestResult result) {
+//        System.out.println("Test skipped: " + result.getMethod().getMethodName() + " --> " + new Date());
+//    }
+//}

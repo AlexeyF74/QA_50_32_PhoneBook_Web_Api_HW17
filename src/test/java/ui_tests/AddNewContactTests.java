@@ -26,7 +26,7 @@ public class AddNewContactTests extends AppManager {
         homePage = new HomePage(getDriver());
         loginPage = clickButtonHeader(HeaderMenuItem.LOGIN);
         loginPage.typeLoginRegistrationForm
-                ("sveta548@smd.com", "Password123!");
+                ("assfaa173@gmail.com", "Aa@197411");
         loginPage.clickBtnLoginForm();
         contactPage = new ContactPage(getDriver());
         countOfContacts = contactPage.getCountOfContacts();
